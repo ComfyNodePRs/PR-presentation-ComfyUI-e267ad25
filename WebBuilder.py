@@ -41,8 +41,6 @@ class WebBuilder:
             self.dest_path,
             "components/tabs"
         )
-        if not os.path.exists(self.tabs_path):
-            os.mkdir(self.tabs_path)
 
         WebBuilder.exit_handler_done = False
         self.userRequestedStopFile = os.path.join(
@@ -83,9 +81,14 @@ class WebBuilder:
         with open(file, "w", encoding="utf-8") as f:
             f.write(s)
 
+    def get_tabs_path(self):
+        if not os.path.exists(self.tabs_path):
+            os.mkdir(self.tabs_path)
+        return self.tabs_path
+
     def make_tab_list(self):
         workflows_list_path = os.path.join(
-            self.tabs_path,
+            self.get_tabs_path(),
             "WorkflowsList.js"
             )
         tab_list_path = os.path.join(
@@ -252,7 +255,7 @@ class WebBuilder:
                 ), json.dumps(workflow))
 
             self.write_file(os.path.join(
-                    self.tabs_path,
+                    self.get_tabs_path(),
                     f"{camelTabName}.vue"
                 ), template)
 

@@ -9,7 +9,7 @@ export default (/* nuxtConfig */) => ({
       process.on('exit', () => {
         console.error('Shutdown');
         try {
-          fs.unlink(pidFilePath);
+          fs.unlink(pidFilePath, () => {});
         } catch(e) {
           console.error(`Could not remove pid file: ${pidFilePath}, ${e}`);
         }

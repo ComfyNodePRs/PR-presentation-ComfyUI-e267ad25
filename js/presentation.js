@@ -721,12 +721,12 @@ class PresentationTab {
             const restartName = 'Restart';
             const restartButton = node.addWidget('button', restartName, "", async () => {
               console.log('presentation.restart');
-              restartButton.name = '⟳ ' + restartName;
+              restartButton.name = `⟳  ${restartName}`;
               const result = await t.restartNuxt();
               if (!result.ok) {
                 console.error('restart failed', result.message);
               } else {
-                restartButton.name = '✓ ' + restartName;
+                restartButton.name = `✓ ${restartName}`;
                 setTimeout(() => {
                   restartButton.name = restartName;
                 }, 5000);
